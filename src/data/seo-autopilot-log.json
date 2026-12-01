@@ -6,5 +6,21 @@
     "position_before": 9.2,
     "impressions": 47,
     "action": "Ciblage sémantique renforcé pour la requête « parrainage argent instantané » (pos. 9.2)."
+  },
+  {
+    "date": "2026-12-01 10:03",
+    "target_page": "https://codes-de-parrainages.com/parrainage-deblock",
+    "query": "deblock offre de bienvenue 100 €",
+    "position_before": 5.5,
+    "impressions": 97,
+    "action": "Ajout de seoTitle et seoDescription ciblés sur « offre de bienvenue Deblock 100€ »."
+  },
+  {
+    "date": "2026-12-01 10:03",
+    "target_page": "https://codes-de-parrainages.com/guides/comment-toucher-100-euros-deblock-2026",
+    "query": "deblock offre de bienvenue",
+    "position_before": 9.7,
+    "impressions": 64,
+    "action": "Optimisation seoTitle et seoDescription sans troncature pour « deblock offre de bienvenue »."
   }
 ]
