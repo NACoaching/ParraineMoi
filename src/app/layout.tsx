@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "Comparez les meilleurs codes de parrainage 2026 : banques en ligne, crypto, cashback. Jusqu’à 200€ de bonus offerts — offres testées et vérifiées chaque semaine.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Codes de Parrainages",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Codes de Parrainages 2026 : Meilleurs Bons Plans ✓",
     description: "🎁 Les meilleurs codes de parrainage vérifiés en 2026. Profitez de bonus à l'inscription !",
-    images: ["/og-image.png"],
+    images: ["/og-default.jpg"],
   },
   verification: {
     google: "jhAld53ZzNbHKFOdtQiZ9bbwe6NyJkbUucGBcSHUkvc",

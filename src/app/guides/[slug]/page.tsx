@@ -42,12 +42,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title,
             description,
             url: `https://codes-de-parrainages.com/guides/${guide.slug}`,
-            images: ["/og-image.png"],
+            images: [
+                {
+                    url: "/og-default.jpg",
+                    width: 1200,
+                    height: 630,
+                    alt: guide.title,
+                },
+            ],
         },
         twitter: {
+            card: "summary_large_image",
             title,
             description,
-            images: ["/og-image.png"],
+            images: ["/og-default.jpg"],
         },
     };
 }
@@ -165,7 +173,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 "url": "https://codes-de-parrainages.com/favicon.png"
             }
         },
-        "image": "https://codes-de-parrainages.com/og-image.png"
+        "image": "https://codes-de-parrainages.com/og-default.jpg"
     };
 
     const breadcrumbJsonLd = {

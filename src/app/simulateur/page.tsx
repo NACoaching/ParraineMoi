@@ -5,18 +5,18 @@ import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
 
 export const metadata: Metadata = {
-    title: 'Simulateur de Parrainage 💰 — Calculez Vos Primes Cumulées 2026',
-    description: 'Combien pouvez-vous gagner en cumulant les offres de parrainage ? Notre simulateur gratuit et interactif calcule votre potentiel réel (banques, crypto, cashback). 100% gratuit, sans inscription.',
+    title: 'Simulateur de Parrainage 💰 — Calculez Vos Primes 2026',
+    description: 'Calculez combien vous pouvez gagner en cumulant les offres de parrainage vérifiées (banques, crypto, cashback). Simulateur 100% gratuit, sans inscription.',
     alternates: {
         canonical: 'https://codes-de-parrainages.com/simulateur',
     },
     openGraph: {
-        title: 'Simulateur de Parrainage 💰 — Calculez Vos Primes Cumulées 2026',
+        title: 'Simulateur de Parrainage 💰 — Calculez Vos Primes 2026',
         description: 'Combien pouvez-vous gagner en cumulant les offres de parrainage vérifiées ? Calculez votre potentiel en direct.',
         url: 'https://codes-de-parrainages.com/simulateur',
         images: [
             {
-                url: '/og-image.png',
+                url: '/og-default.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Simulateur de gains de parrainage',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Simulateur de Parrainage 💰 — Calculez Vos Primes Cumulées',
         description: 'Calculez combien vous pouvez empocher en cumulant les meilleures offres de bienvenue en France.',
-        images: ['/og-image.png'],
+        images: ['/og-default.jpg'],
     },
 };
 

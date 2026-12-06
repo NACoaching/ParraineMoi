@@ -25,9 +25,9 @@ export function Footer() {
                     </div>
 
                     <div className="space-y-5 md:col-span-3">
-                        <h3 className="font-bold text-slate-900 text-xs uppercase tracking-wider">
+                        <p className="font-bold text-slate-900 text-xs uppercase tracking-wider">
                             Offres Stars
-                        </h3>
+                        </p>
                         <ul className="space-y-2.5 text-sm text-slate-600">
                             {[
                                 { name: "Fortuneo Banque", href: "/parrainage-fortuneo" },
@@ -52,9 +52,9 @@ export function Footer() {
                     </div>
 
                     <div className="space-y-5 md:col-span-2">
-                        <h3 className="font-bold text-slate-900 text-xs uppercase tracking-wider">
+                        <p className="font-bold text-slate-900 text-xs uppercase tracking-wider">
                             Catégories
-                        </h3>
+                        </p>
                         <ul className="space-y-2.5 text-sm text-slate-600">
                             {[
                                 { name: "Banque & Finance", href: "/categorie/banque-finance" },
@@ -75,9 +75,9 @@ export function Footer() {
                     </div>
 
                     <div className="space-y-5 md:col-span-3">
-                        <h3 className="font-bold text-slate-900 text-xs uppercase tracking-wider">
+                        <p className="font-bold text-slate-900 text-xs uppercase tracking-wider">
                             Navigation
-                        </h3>
+                        </p>
                         <ul className="space-y-2.5 text-sm text-slate-600">
                             {[
                                 { name: "Simulateur de primes", href: "/simulateur" },

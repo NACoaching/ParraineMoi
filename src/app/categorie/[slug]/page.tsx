@@ -110,12 +110,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title,
             description: desc,
             url: `https://codes-de-parrainages.com/categorie/${slug}`,
-            images: ["/og-image.png"],
+            images: [
+                {
+                    url: "/og-default.jpg",
+                    width: 1200,
+                    height: 630,
+                    alt: `Codes Parrainage ${originalCategory}`,
+                },
+            ],
         },
         twitter: {
+            card: "summary_large_image",
             title,
             description: desc,
-            images: ["/og-image.png"],
+            images: ["/og-default.jpg"],
         },
     };
 }
@@ -197,6 +205,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             </div>
 
             <div className="w-full">
+                <h2 className="sr-only">Liste des offres de parrainage {originalCategory}</h2>
                 <ReferralGrid
                     referrals={categoryReferrals}
                     activeCategoryName={originalCategory}

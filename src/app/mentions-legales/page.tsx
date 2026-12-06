@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Home, ChevronRight, ShieldCheck, Scale, Handshake, AlertTriangle, FileText, Globe } from 'lucide-react';
 
 export const metadata: Metadata = {
-    title: 'Mentions Légales & Transparence Affiliation — Codes de Parrainages',
-    description: 'Mentions légales de codes-de-parrainages.com : éditeur, hébergeur, transparence sur les liens et programmes d affiliation commerciale (Loi 2023-451).',
+    title: 'Mentions Légales & Affiliation — Codes de Parrainages',
+    description: 'Mentions légales de codes-de-parrainages.com : éditeur, hébergeur, transparence sur les liens d’affiliation (Loi 2023-451) et conformité RGPD.',
     alternates: {
         canonical: "/mentions-legales",
     },
@@ -169,16 +169,21 @@ export default function MentionsLegalesPage() {
                     </p>
                 </section>
 
-                {/* 7. Données personnelles */}
+                {/* 7. Données personnelles & RGPD */}
                 <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs">
                     <h2 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
-                        7. Protection des Données Personnelles
+                        7. Protection des Données Personnelles &amp; Confidentialité (RGPD)
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Pour connaître les détails relatifs à la gestion de vos données et à la navigation sur notre site, veuillez consulter notre <Link href="/politique-de-confidentialite" className="text-blue-600 hover:underline font-semibold">Politique de Confidentialité</Link>.
-                    </p>
+                    <div className="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2">
+                        <p>
+                            Conformément au Règlement Général sur la Protection des Données (RGPD — UE 2016/679) et à la loi Informatique et Libertés, <strong>codes-de-parrainages.com</strong> ne collecte aucune donnée personnelle nominative (aucun compte utilisateur, aucun formulaire d&apos;inscription).
+                        </p>
+                        <p>
+                            La mesure d&apos;audience repose sur des outils anonymisés sans cookie publicitaire. Vous disposez d&apos;un droit d&apos;accès, de rectification et d&apos;effacement concernant vos échanges par email en écrivant à <a href="mailto:contact.nacoaching@gmail.com" className="text-blue-600 hover:underline font-bold">contact.nacoaching@gmail.com</a>. Pour tous les détails techniques, consultez notre <Link href="/politique-de-confidentialite" className="text-blue-600 hover:underline font-semibold">Politique de Confidentialité</Link>.
+                        </p>
+                    </div>
                     <p className="text-[11px] text-slate-400 mt-4">
-                        Dernière mise à jour : Novembre 2026.
+                        Dernière mise à jour : Décembre 2026.
                     </p>
                 </section>
             </div>

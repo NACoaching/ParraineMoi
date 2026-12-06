@@ -4,7 +4,7 @@ import { ShieldCheck, Search, Award, Home, ChevronRight, CheckCircle2 } from 'lu
 
 export const metadata: Metadata = {
     title: 'Notre Méthodologie — Codes Parrainages Testés & Vérifiés',
-    description: 'Pourquoi ces codes de parrainage sont-ils fiables ? Découvrez la règle des 30 jours : je teste personnellement chaque offre avant de la publier. 100% indépendant et transparent.',
+    description: 'Pourquoi nos codes de parrainage sont-ils fiables ? Découvrez notre règle des 30 jours : chaque offre est testée en conditions réelles avant publication.',
     alternates: {
         canonical: "/a-propos",
     },

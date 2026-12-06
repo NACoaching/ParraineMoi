@@ -46,7 +46,7 @@ export async function generateMetadata({
             : `Code Parrainage ${referral.name} 2026 : ${referral.advantage} ✓`
     );
 
-    const title = rawTitle.length <= 72 ? rawTitle : rawTitle.slice(0, 71).trim() + '…';
+    const title = rawTitle.length <= 65 ? rawTitle : rawTitle.slice(0, 64).trim() + '…';
 
     const rawDesc = referral.seoDescription || (
         referral.code && !referral.code.startsWith('http')
@@ -56,9 +56,7 @@ export async function generateMetadata({
 
     const description = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 159).trim() + '…';
 
-    const ogImageUrl = referral.logoUrl
-        ? (referral.logoUrl.startsWith('http') ? referral.logoUrl : `https://codes-de-parrainages.com${referral.logoUrl}`)
-        : 'https://codes-de-parrainages.com/og-image.png';
+    const ogImageUrl = 'https://codes-de-parrainages.com/og-default.jpg';
 
     return {
         title,
@@ -73,14 +71,14 @@ export async function generateMetadata({
             images: [
                 {
                     url: ogImageUrl,
-                    width: 400,
-                    height: 400,
-                    alt: referral.name,
+                    width: 1200,
+                    height: 630,
+                    alt: `Code parrainage ${referral.name}`,
                 }
             ],
         },
         twitter: {
-            card: "summary",
+            card: "summary_large_image",
             title,
             description,
             images: [ogImageUrl],
@@ -145,7 +143,7 @@ export default async function ReferralPage({
 
     const structuredDataImage = referral.logoUrl
         ? (referral.logoUrl.startsWith('http') ? referral.logoUrl : `https://codes-de-parrainages.com${referral.logoUrl}`)
-        : "https://codes-de-parrainages.com/og-image.png";
+        : "https://codes-de-parrainages.com/og-default.jpg";
 
     const reviewJsonLd = referral.category === "Banque & Finance" || referral.category === "Crypto" ? {
         "@context": "https://schema.org",
@@ -219,13 +217,6 @@ export default async function ReferralPage({
                 }
             } : {})
         },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": ratingData.ratingValue.toString(),
-            "reviewCount": 1,
-            "bestRating": "5",
-            "worstRating": "1"
-        },
         "offers": {
             "@type": "Offer",
             "url": `https://codes-de-parrainages.com/parrainage-${referral.slug}`,
@@ -263,25 +254,6 @@ export default async function ReferralPage({
         ]
     };
 
-    const howToJsonLd = referral.steps && referral.steps.length > 0 ? {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        "name": referral.code 
-            ? `Comment profiter du code parrainage ${referral.name}` 
-            : referral.isPartner
-                ? `Comment profiter de l'offre partenaire ${referral.name}`
-                : `Comment profiter de l'offre ${referral.name}`,
-        "description": referral.code
-            ? `Tutoriel pour utiliser le code de parrainage ${referral.code} et obtenir ${referral.advantage} sur ${referral.name}.`
-            : `Guide étape par étape pour profiter de l'offre ${referral.advantage} sur ${referral.name}.`,
-        "step": referral.steps.map((step, index) => ({
-            "@type": "HowToStep",
-            "position": index + 1,
-            "name": step.title,
-            "text": step.description
-        }))
-    } : null;
-
     const hasRealCode = Boolean(referral.code && referral.code.trim() !== "" && !referral.code.startsWith("http"));
 
     return (
@@ -304,12 +276,6 @@ export default async function ReferralPage({
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
             />
-            {howToJsonLd && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-                />
-            )}
 
             {/* Breadcrumb Visual */}
             <nav className="flex items-center gap-1.5 text-xs font-medium text-slate-500 mb-6 overflow-x-auto whitespace-nowrap">

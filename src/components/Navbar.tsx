@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Gift, Menu, X, Calculator, BookOpen, ShieldCheck, FileText, Sparkles } from "lucide-react";
+import { referrals } from "@/lib/data";
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -132,7 +133,7 @@ export function Navbar() {
                                 className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-primary text-white font-bold text-sm shadow-md shadow-primary/20 active:scale-[0.98]"
                             >
                                 <Sparkles className="h-4 w-4" />
-                                Voir les 50 offres vérifiées
+                                Voir les {referrals.length} offres vérifiées
                             </Link>
                         </div>
                     </div>

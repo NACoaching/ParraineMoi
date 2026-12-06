@@ -117,7 +117,7 @@ export default function PolitiqueConfidentialitePage() {
                         5. Hébergement & Sécurité des flux
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Le site est hébergé par <strong>Vercel Inc.</strong> (États-Unis) avec certification SSL complète (chiffrement HTTPS 256 bits). Toutes les connexions sont chiffrées de bout en bout pour empêcher toute interception des flux de navigation.
+                        Le site est hébergé sur l&apos;infrastructure sécurisée de <strong>Cloudflare, Inc.</strong> (101 Townsend St, San Francisco, CA 94107, États-Unis) avec certification SSL complète (chiffrement HTTPS 256 bits). Toutes les connexions sont chiffrées de bout en bout pour empêcher toute interception des flux de navigation.
                     </p>
                 </section>
 
@@ -133,7 +133,7 @@ export default function PolitiqueConfidentialitePage() {
                         Pour toute question relative à vos données : <a href="mailto:contact.nacoaching@gmail.com" className="text-blue-600 hover:underline font-bold">contact.nacoaching@gmail.com</a>.
                     </p>
                     <p className="text-[11px] text-slate-400 mt-4">
-                        Dernière mise à jour : Novembre 2026.
+                        Dernière mise à jour : Décembre 2026.
                     </p>
                 </section>
             </div>
