@@ -40,13 +40,20 @@ export async function generateMetadata({
 
     const currentYear = new Date().getFullYear();
 
+    const truncateAtWord = (text: string, maxLen: number) => {
+        if (text.length <= maxLen) return text;
+        const cut = text.slice(0, maxLen);
+        const lastSpace = cut.lastIndexOf(' ');
+        return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:\-—|]+$/, '');
+    };
+
     const rawTitle = referral.seoTitle || (
         referral.code && referral.code.length <= 10 && !referral.code.startsWith('http')
             ? `Code Parrainage ${referral.name} 2026 (${referral.code}) : ${referral.advantage}`
             : `Code Parrainage ${referral.name} 2026 : ${referral.advantage} ✓`
     );
 
-    const title = rawTitle.length <= 65 ? rawTitle : rawTitle.slice(0, 64).trim() + '…';
+    const title = truncateAtWord(rawTitle, 65);
 
     const rawDesc = referral.seoDescription || (
         referral.code && !referral.code.startsWith('http')
@@ -54,7 +61,7 @@ export async function generateMetadata({
             : `Profitez de l'offre de parrainage et code promo ${referral.name} vérifiés en ${currentYear}. Obtenez ${referral.advantage} lors de votre inscription rapide !`
     );
 
-    const description = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 159).trim() + '…';
+    const description = truncateAtWord(rawDesc, 160);
 
     const ogImageUrl = 'https://codes-de-parrainages.com/og-default.jpg';
 

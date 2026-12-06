@@ -24,13 +24,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
 
     const currentYear = new Date().getFullYear();
+    const truncateAtWord = (text: string, maxLen: number) => {
+        if (text.length <= maxLen) return text;
+        const cut = text.slice(0, maxLen);
+        const lastSpace = cut.lastIndexOf(' ');
+        return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:\-—|]+$/, '');
+    };
     // @ts-ignore
     const rawTitle = guide.seoTitle || `${guide.title} — Guide ${currentYear}`;
-    const title = rawTitle.length <= 60 ? rawTitle : rawTitle.slice(0, 59).trim() + '…';
+    const title = truncateAtWord(rawTitle, 65);
 
     // @ts-ignore
     const rawDesc = guide.seoDescription || guide.excerpt;
-    const description = rawDesc.length <= 150 ? rawDesc : rawDesc.slice(0, 149).trim() + '…';
+    const description = truncateAtWord(rawDesc, 160);
 
     return {
         title,
@@ -79,14 +85,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         .map(refSlug => referrals.find(r => r.slug === refSlug))
         .filter((r): r is Referral => Boolean(r));
 
-    // Custom Markdown parser supporting H2, Lists, Bold, Links, and Images
+    // Custom Markdown parser supporting H2, H3, Tables, Blockquotes, Ordered/Unordered Lists, Inline Code, Bold, Links, and Images
     const renderContent = (content: string) => {
         const blocks = content.split('\n\n');
-        
-        // Helper to parse inline elements (bold, links, images)
+
+        // Helper to parse inline elements (bold, inline code, links, images)
         const parseInline = (text: string) => {
-            // First parse images: ![alt](url)
-            const parts = text.split(/(!\[.*?\]\(.*?\)|\[.*?\]\(.*?\))/g);
+            const parts = text.split(/(!\[.*?\]\(.*?\)|\[.*?\]\(.*?\)|`[^`]+`)/g);
             return parts.map((part, i) => {
                 if (part.startsWith('![')) {
                     const match = part.match(/!\[(.*?)\]\((.*?)\)/);
@@ -98,11 +103,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     if (match) {
                         return <a key={i} href={match[2]} className="text-primary hover:underline font-medium" target={match[2].startsWith('http') ? '_blank' : '_self'} rel={match[2].startsWith('http') ? 'noopener noreferrer' : ''}>{match[1]}</a>;
                     }
+                } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+                    return (
+                        <code key={i} className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-mono text-sm font-bold">
+                            {part.slice(1, -1)}
+                        </code>
+                    );
                 }
-                
+
                 // Parse bold: **text** within the remaining text
                 const boldParts = part.split(/\*\*(.*?)\*\*/g);
-                return boldParts.map((bPart, j) => 
+                return boldParts.map((bPart, j) =>
                     j % 2 === 1 ? <strong key={`${i}-${j}`} className="text-slate-900 dark:text-white font-bold">{bPart}</strong> : bPart
                 );
             });
@@ -125,6 +136,63 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     <h3 key={index} className="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-4 tracking-tight border-l-2 border-primary/60 pl-4">
                         {parseInline(trimmed.replace('### ', ''))}
                     </h3>
+                );
+            }
+
+            // Blockquote (> ...)
+            if (trimmed.startsWith('> ')) {
+                const quoteLines = trimmed.split('\n').map(line => line.replace(/^>\s?/, '')).join(' ');
+                return (
+                    <blockquote key={index} className="my-6 rounded-2xl border border-amber-200/90 bg-amber-50/70 dark:bg-amber-950/20 dark:border-amber-800/60 p-4 sm:p-5 text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-relaxed not-italic">
+                        {parseInline(quoteLines)}
+                    </blockquote>
+                );
+            }
+
+            // Markdown table (| ... |)
+            const lines = trimmed.split('\n').map(l => l.trim()).filter(Boolean);
+            if (lines.length >= 2 && lines[0].startsWith('|') && lines[1].startsWith('|') && /^\|[\s:|-]+\|$/.test(lines[1])) {
+                const parseRow = (row: string) =>
+                    row.replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim());
+                const headers = parseRow(lines[0]);
+                const rows = lines.slice(2).filter(l => l.startsWith('|')).map(parseRow);
+                return (
+                    <div key={index} className="my-8 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                        <table className="w-full text-left border-collapse text-sm">
+                            <thead className="bg-slate-50 dark:bg-slate-900/70">
+                                <tr>
+                                    {headers.map((h, hi) => (
+                                        <th key={hi} className="px-4 py-3 font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 whitespace-nowrap">
+                                            {parseInline(h)}
+                                        </th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-950/40">
+                                {rows.map((cells, ri) => (
+                                    <tr key={ri} className="hover:bg-slate-50/60 dark:hover:bg-slate-900/40">
+                                        {cells.map((cell, ci) => (
+                                            <td key={ci} className="px-4 py-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+                                                {parseInline(cell)}
+                                            </td>
+                                        ))}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                );
+            }
+
+            // Ordered list (1. ...)
+            if (lines.every(l => /^\d+\.\s+/.test(l))) {
+                const listItems = lines.map(item => item.replace(/^\d+\.\s+/, ''));
+                return (
+                    <ol key={index} className="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        {listItems.map((li, i) => (
+                            <li key={i}>{parseInline(li)}</li>
+                        ))}
+                    </ol>
                 );
             }
 
