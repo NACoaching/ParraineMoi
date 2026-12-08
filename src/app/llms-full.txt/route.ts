@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { referrals } from '@/lib/data';
+import { referrals, guides } from '@/lib/data';
 
 export const dynamic = 'force-static';
 
@@ -64,6 +64,16 @@ export async function GET() {
       }
       output += '---\n\n';
     });
+  });
+
+  output += '===================================================\n';
+  output += `## GUIDES & COMPARATIFS (${guides.length})\n`;
+  output += '===================================================\n\n';
+  guides.forEach((g) => {
+    output += `### ${g.title}\n`;
+    output += `- **URL Canonique** : https://codes-de-parrainages.com/guides/${g.slug}\n`;
+    output += `- **Catégorie** : ${g.category}\n`;
+    output += `- **Résumé** : ${(g.excerpt || '').replace(/\n/g, ' ')}\n\n`;
   });
 
   return new NextResponse(output, {
