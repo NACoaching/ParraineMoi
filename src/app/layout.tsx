@@ -77,12 +77,7 @@ const jsonLd = [
       "Codes de parrainage",
       "codes-de-parrainages.com"
     ],
-    "url": "https://codes-de-parrainages.com",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://codes-de-parrainages.com/?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "url": "https://codes-de-parrainages.com"
   },
   {
     "@context": "https://schema.org",
