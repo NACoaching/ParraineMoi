@@ -102,6 +102,10 @@ export default function RootLayout({
     <html lang="fr">
       <head>
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />
+        <meta
+          name="impact-site-verification"
+          {...({ value: "884cb67f-da7a-4ecc-9347-8fa264757d67" } as Record<string, string>)}
+        />
       </head>
       <body className={`${ibmPlexSans.className} antialiased min-h-screen flex flex-col bg-background text-foreground`}>
         <script
