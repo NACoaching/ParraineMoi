@@ -124,7 +124,7 @@ export default function RootLayout({
         {/* Referral Pulse Tracker */}
         <script
           defer
-          src="https://affiliate-tracker-nacoachings-projects.vercel.app/p.js"
+          src="/p"
           data-site="codes-de-parrainages.com"
         />
       </body>
