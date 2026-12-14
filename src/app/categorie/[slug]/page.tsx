@@ -28,7 +28,7 @@ const categorySeoContent: Record<string, { intro: string, subtitle: string }> = 
         subtitle: "Remboursements en cash sur vos achats"
     },
     "Shopping & Mode": {
-        intro: "Mode de seconde main, ventes aux enchères en live et bons plans e-commerce : profitez de nos codes de parrainage exclusifs pour débloquer des bons d'achat et crédits immédiats sur Vinted, Whatnot, Voggt ou AliExpress.",
+        intro: "Mode de seconde main, ventes aux enchères en live et bons plans e-commerce : profitez de nos codes de parrainage exclusifs pour débloquer des bons d'achat et crédits immédiats sur Vinted, Whatnot ou AliExpress.",
         subtitle: "Bons plans mode & e-commerce"
     },
     "Maison & Mobilité": {
@@ -48,7 +48,7 @@ const categorySeoContent: Record<string, { intro: string, subtitle: string }> = 
         subtitle: "Réduisez vos factures fixes"
     },
     "Jeux & Gains": {
-        intro: "Le secteur des applications de marche rémunérée, sondages et jeux récompense l'activité des utilisateurs. Recevez des bonus de bienvenue en argent ou cartes cadeaux sur WeWard, Macadam, Freecash et Swagbucks dès votre inscription.",
+        intro: "Le secteur des applications de marche rémunérée, sondages et jeux récompense l'activité des utilisateurs. Recevez des bonus de bienvenue en argent ou cartes cadeaux sur WeWard, Macadam, Scrambly et Swagbucks dès votre inscription.",
         subtitle: "Démarrage ludique & gains réels"
     },
     "Paris Sportifs & Poker": {
@@ -83,14 +83,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const categoryDescs: Record<string, string> = {
         "Banque & Finance": `Comparez les meilleurs codes de parrainage banque en ligne ${currentYear} : Fortuneo, Revolut, N26, Sumeria, BoursoBank. Jusqu'à 200€ de prime !`,
-        "Crypto": `Les meilleurs codes parrainage crypto ${currentYear} : Binance, Coinbase, Bitstack, SwissBorg, Coinhouse. Bonus BTC et réductions de frais.`,
+        "Crypto": `Les meilleurs codes parrainage crypto ${currentYear} : Coinbase, Bitstack, SwissBorg, Coinhouse, Kraken. Bonus BTC et réductions de frais.`,
         "Cashback": `Codes parrainage cashback vérifiés en ${currentYear} : iGraal, eBuyClub, Poulpeo, Joko. Touchez du cash réel immédiatement sur vos achats.`,
-        "Shopping & Mode": `Codes promo shopping, seconde main et enchères live en ${currentYear} : Vinted, Whatnot, Voggt, AliExpress. Bons d'achat vérifiés.`,
+        "Shopping & Mode": `Codes promo shopping, seconde main et enchères live en ${currentYear} : Vinted, Whatnot, AliExpress. Bons d'achat vérifiés.`,
         "Maison & Mobilité": `Codes parrainage livraison et mobilité urbaine en ${currentYear} : Uber Eats, Dott, Yoojo, Navimow. Réductions et trajets offerts.`,
         "Outils Numériques": `Codes promo et parrainages outils digitaux et freelance en ${currentYear} : Canva, Fiverr. Crédits offerts pour vos projets.`,
         "Sport & Santé": `Meilleurs codes parrainage sport, fitness et compléments alimentaires en ${currentYear} : Nutripure, MyProtein. Réductions et livraison offerte.`,
         "Énergie & Forfaits": `Codes parrainage forfaits mobiles et box internet ${currentYear} : économisez sur vos factures avec des remises vérifiées.`,
-        "Jeux & Gains": `Codes parrainage marche rémunérée et applications de gains en ${currentYear} : WeWard, Freecash, Macadam. Bonus de bienvenue garantis.`,
+        "Jeux & Gains": `Codes parrainage marche rémunérée et applications de gains en ${currentYear} : WeWard, Scrambly, Macadam. Bonus de bienvenue garantis.`,
         "Paris Sportifs & Poker": `Offres parrainage paris sportifs et poker ${currentYear} : Winamax et Unibet. Jusqu'à 140€ de bonus de bienvenue vérifiés !`,
     };
 
