@@ -22,5 +22,21 @@
     "position_before": 9.7,
     "impressions": 64,
     "action": "Optimisation seoTitle et seoDescription sans troncature pour « deblock offre de bienvenue »."
+  },
+  {
+    "date": "2026-12-15 09:35",
+    "target_page": "https://codes-de-parrainages.com/parrainage-deblock",
+    "query": "deblock offre de bienvenue 100 € / code promo deblock",
+    "position_before": 6.8,
+    "impressions": 220,
+    "action": "Optimisation seoTitle (<= 65 car.), seoDescription (<= 160 car.) et texte pour intégrer « code promo Deblock » et « offre de bienvenue »."
+  },
+  {
+    "date": "2026-12-15 09:35",
+    "target_page": "https://codes-de-parrainages.com/parrainage-macadam",
+    "query": "code parrain macadam",
+    "position_before": 8.7,
+    "impressions": 59,
+    "action": "Optimisation seoTitle, seoDescription et review pour cibler « code parrain macadam »."
   }
 ]
