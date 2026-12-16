@@ -16,6 +16,8 @@ export interface Referral {
   advantage: string;
   description: string;
   logoUrl: string;
+  proofImage?: string;
+  proofCaption?: string;
   lastVerified?: string;
   expiresAt?: string;
   review?: {

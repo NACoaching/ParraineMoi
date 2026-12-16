@@ -446,6 +446,31 @@ export default async function ReferralPage({
                     )}
                 </div>
 
+                {/* Capture réelle dans l'application (preuve d'usage) */}
+                {referral.proofImage && (
+                    <figure className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 sm:p-6 mb-6 flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
+                        <div className="w-[210px] sm:w-[230px] shrink-0 rounded-2xl overflow-hidden border border-slate-300/80 shadow-md bg-black">
+                            <img
+                                src={referral.proofImage}
+                                alt={referral.proofCaption || `Capture réelle du programme de parrainage ${referral.name}`}
+                                width={600}
+                                height={938}
+                                loading="lazy"
+                                className="w-full h-auto block"
+                            />
+                        </div>
+                        <figcaption className="text-left space-y-2">
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                                <span>Capture réelle de notre compte {referral.name}</span>
+                            </div>
+                            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                {referral.proofCaption || `Capture prise directement dans l'application ${referral.name} pour confirmer que le code parrain est bien actif.`}
+                            </p>
+                        </figcaption>
+                    </figure>
+                )}
+
                 {/* Points forts et limites spécifiques à l'offre */}
                 {referral.review && ((referral.review.pros && referral.review.pros.length > 0) || (referral.review.cons && referral.review.cons.length > 0)) && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
