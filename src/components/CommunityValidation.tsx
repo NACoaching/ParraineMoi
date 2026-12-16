@@ -61,7 +61,7 @@ export function CommunityValidation({ name, slug }: CommunityValidationProps) {
         </span>
       ) : (
         <span className="text-amber-800 font-medium text-[11px] animate-fadeIn">
-          Merci du signalement ! <a href="mailto:contact.nacoaching@gmail.com" className="underline font-bold">Prévenez-nous par email</a> pour mise à jour rapide.
+          Merci du signalement ! <a href="mailto:contact@codes-de-parrainages.com" className="underline font-bold">Prévenez-nous par email</a> pour mise à jour rapide.
         </span>
       )}
     </div>

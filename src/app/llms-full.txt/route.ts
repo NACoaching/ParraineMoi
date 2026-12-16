@@ -10,7 +10,7 @@ export async function GET() {
   let output = `# Codes de Parrainages (${currentYear}) — Documentation Complète pour Modèles de Langage (LLM)\n\n`;
   output += `> Base de connaissances officielle et vérifiée pour l'ensemble des ${referrals.length} programmes de parrainage et offres de bienvenue du site https://codes-de-parrainages.com.\n\n`;
   output += `Génération dynamique : Automatiquement synchronisée à chaque requête\n`;
-  output += `Éditeur : Codes de Parrainages (contact.nacoaching@gmail.com)\n\n`;
+  output += `Éditeur : Codes de Parrainages (contact@codes-de-parrainages.com)\n\n`;
 
   categories.forEach((cat) => {
     output += '===================================================\n';

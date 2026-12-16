@@ -55,7 +55,7 @@ export default function MentionsLegalesPage() {
                             Le site internet <strong>codes-de-parrainages.com</strong> est un service d&apos;information et de comparaison indépendant édité à titre personnel par son auteur.
                         </p>
                         <p>
-                            <strong>Contact :</strong> Pour toute question, demande de partenariat, proposition d&apos;offre ou signalement d&apos;un code expiré, vous pouvez contacter l&apos;éditeur à l&apos;adresse : <a href="mailto:contact.nacoaching@gmail.com" className="text-blue-600 hover:underline font-bold">contact.nacoaching@gmail.com</a>.
+                            <strong>Contact :</strong> Pour toute question, demande de partenariat, proposition d&apos;offre ou signalement d&apos;un code expiré, vous pouvez contacter l&apos;éditeur à l&apos;adresse : <a href="mailto:contact@codes-de-parrainages.com" className="text-blue-600 hover:underline font-bold">contact@codes-de-parrainages.com</a>.
                         </p>
                     </div>
                 </section>
@@ -134,7 +134,7 @@ export default function MentionsLegalesPage() {
                             <li>Fiabilité légale de la structure (agrément ACPR, AMF, PSAN ou conformité européenne selon le secteur).</li>
                         </ul>
                         <p className="pt-1">
-                            Pour soumettre un programme d&apos;affiliation ou une proposition de sponsoring, contactez la rédaction à : <a href="mailto:contact.nacoaching@gmail.com" className="text-blue-600 hover:underline font-bold">contact.nacoaching@gmail.com</a>.
+                            Pour soumettre un programme d&apos;affiliation ou une proposition de sponsoring, contactez la rédaction à : <a href="mailto:contact@codes-de-parrainages.com" className="text-blue-600 hover:underline font-bold">contact@codes-de-parrainages.com</a>.
                         </p>
                     </div>
                 </section>
@@ -179,7 +179,7 @@ export default function MentionsLegalesPage() {
                             Conformément au Règlement Général sur la Protection des Données (RGPD — UE 2016/679) et à la loi Informatique et Libertés, <strong>codes-de-parrainages.com</strong> ne collecte aucune donnée personnelle nominative (aucun compte utilisateur, aucun formulaire d&apos;inscription).
                         </p>
                         <p>
-                            La mesure d&apos;audience repose sur des outils anonymisés sans cookie publicitaire. Vous disposez d&apos;un droit d&apos;accès, de rectification et d&apos;effacement concernant vos échanges par email en écrivant à <a href="mailto:contact.nacoaching@gmail.com" className="text-blue-600 hover:underline font-bold">contact.nacoaching@gmail.com</a>. Pour tous les détails techniques, consultez notre <Link href="/politique-de-confidentialite" className="text-blue-600 hover:underline font-semibold">Politique de Confidentialité</Link>.
+                            La mesure d&apos;audience repose sur des outils anonymisés sans cookie publicitaire. Vous disposez d&apos;un droit d&apos;accès, de rectification et d&apos;effacement concernant vos échanges par email en écrivant à <a href="mailto:contact@codes-de-parrainages.com" className="text-blue-600 hover:underline font-bold">contact@codes-de-parrainages.com</a>. Pour tous les détails techniques, consultez notre <Link href="/politique-de-confidentialite" className="text-blue-600 hover:underline font-semibold">Politique de Confidentialité</Link>.
                         </p>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-4">

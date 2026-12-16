@@ -15,7 +15,7 @@ export async function GET() {
   output += `- **Simulateur de primes cumulées** : https://codes-de-parrainages.com/simulateur\n`;
   output += `- **Guides & comparatifs** : https://codes-de-parrainages.com/guides\n`;
   output += `- **Méthodologie & vérification** : https://codes-de-parrainages.com/a-propos\n`;
-  output += `- **Contact** : contact.nacoaching@gmail.com\n\n`;
+  output += `- **Contact** : contact@codes-de-parrainages.com\n\n`;
 
   output += `## Catégories\n`;
   categories.forEach((cat) => {
