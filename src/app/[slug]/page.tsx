@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ShieldCheck, TrendingUp, Clock, ExternalLink, Info, ChevronRight, Home, Gift, CheckCircle2, BookOpen, Star } from 'lucide-react';
+import { ShieldCheck, TrendingUp, Clock, ExternalLink, Info, ChevronRight, Home, Gift, CheckCircle2, BookOpen, AlertTriangle } from 'lucide-react';
 import { CompanyLogo } from '@/components/CompanyLogo';
 import { StickyCopyBar } from '@/components/StickyCopyBar';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { DetailCodeBox } from '@/components/DetailCodeBox';
 import { ShareOfferButton } from '@/components/ShareOfferButton';
 import { ReminderButton } from '@/components/ReminderButton';
-import { CommunityValidation } from '@/components/CommunityValidation';
 import { QuickConditions } from '@/components/QuickConditions';
 import { referrals, guides } from '@/lib/data';
 import { Referral, ReferralCard } from '@/components/ReferralCard';
-import { slugifyCategory, formatVerifiedDate, stripHtml, getReferralRating } from '@/lib/utils';
+import { slugifyCategory } from '@/lib/utils';
 
 export async function generateStaticParams() {
     return referrals.map((referral) => ({
@@ -49,8 +48,8 @@ export async function generateMetadata({
 
     const rawTitle = referral.seoTitle || (
         referral.code && referral.code.length <= 10 && !referral.code.startsWith('http')
-            ? `Code Parrainage ${referral.name} 2026 (${referral.code}) : ${referral.advantage}`
-            : `Code Parrainage ${referral.name} 2026 : ${referral.advantage} ✓`
+            ? `Code Parrainage ${referral.name} (${referral.code}) : ${referral.advantage}`
+            : `Code Parrainage ${referral.name} : ${referral.advantage}`
     );
 
     const title = truncateAtWord(rawTitle, 65);
@@ -172,70 +171,6 @@ export default async function ReferralPage({
         "url": `https://codes-de-parrainages.com/parrainage-${referral.slug}`
     };
 
-    const ratingData = getReferralRating(referral);
-    const reviewBodyText = referral.review?.longReview
-        ? stripHtml(referral.review.longReview)
-        : referral.description;
-
-    const productOfferJsonLd = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": referral.isPartner ? `Offre partenaire ${referral.name}` : `Offre de parrainage ${referral.name}`,
-        "description": referral.description,
-        "image": structuredDataImage,
-        "brand": {
-            "@type": "Brand",
-            "name": referral.name
-        },
-        "review": {
-            "@type": "Review",
-            "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": ratingData.ratingValue.toString(),
-                "bestRating": "5",
-                "worstRating": "1"
-            },
-            "author": {
-                "@type": "Organization",
-                "name": "Codes de Parrainages",
-                "url": "https://codes-de-parrainages.com"
-            },
-            "headline": `Avis et test de l'offre ${referral.name}`,
-            "reviewBody": reviewBodyText,
-            "datePublished": referral.lastVerified || `${currentYear}-01-01`,
-            ...(referral.review?.pros && referral.review.pros.length > 0 ? {
-                "positiveNotes": {
-                    "@type": "ItemList",
-                    "itemListElement": referral.review.pros.map((p, idx) => ({
-                        "@type": "ListItem",
-                        "position": idx + 1,
-                        "name": p
-                    }))
-                }
-            } : {}),
-            ...(referral.review?.cons && referral.review.cons.length > 0 ? {
-                "negativeNotes": {
-                    "@type": "ItemList",
-                    "itemListElement": referral.review.cons.map((c, idx) => ({
-                        "@type": "ListItem",
-                        "position": idx + 1,
-                        "name": c
-                    }))
-                }
-            } : {})
-        },
-        "offers": {
-            "@type": "Offer",
-            "url": `https://codes-de-parrainages.com/parrainage-${referral.slug}`,
-            "price": "0",
-            "priceCurrency": "EUR",
-            "priceValidUntil": `${currentYear}-12-31`,
-            "availability": referral.isPaused ? "https://schema.org/Discontinued" : "https://schema.org/InStock",
-            "category": referral.category,
-            "description": referral.isPartner ? `Avantage partenaire officiel : ${referral.advantage}` : `Prime de parrainage : ${referral.advantage}`
-        }
-    };
-
     const breadcrumbJsonLd = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -277,10 +212,6 @@ export default async function ReferralPage({
             />
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(productOfferJsonLd) }}
-            />
-            <script
-                type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
             />
 
@@ -313,10 +244,12 @@ export default async function ReferralPage({
                         >
                             {referral.category}
                         </Link>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Vérifié le {referral.lastVerified ? new Date(referral.lastVerified).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : `13/11/${currentYear}`}
-                        </span>
+                        {referral.lastVerified && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Vérifié le {new Date(referral.lastVerified).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                            </span>
+                        )}
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold ${
                             referral.isPartner 
                                 ? "bg-indigo-50 text-indigo-700 border border-indigo-200" 
@@ -452,9 +385,6 @@ export default async function ReferralPage({
                                     code={hasRealCode ? referral.code : undefined}
                                 />
                             </div>
-
-                            {/* Real Community Feedback (Google-safe) */}
-                            <CommunityValidation name={referral.name} slug={referral.slug} />
                         </>
                     )}
                 </div>
@@ -498,31 +428,11 @@ export default async function ReferralPage({
 
             {/* Avis détaillé */}
             <section className="mb-10">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-2">
-                        <TrendingUp className="text-blue-600 h-5 w-5" />
-                        <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                            Notre avis d&apos;expert sur {referral.name}
-                        </h2>
-                    </div>
-                    {/* Badge Note de la rédaction */}
-                    <div className="inline-flex items-center gap-2 self-start sm:self-auto bg-amber-50/90 border border-amber-200/90 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-950 shadow-2xs">
-                        <div className="flex items-center gap-0.5 text-amber-500">
-                            {[...Array(5)].map((_, i) => (
-                                <Star
-                                    key={i}
-                                    className={`h-3.5 w-3.5 ${
-                                        i < Math.floor(ratingData.ratingValue)
-                                            ? "fill-amber-400 text-amber-400"
-                                            : "fill-amber-200 text-amber-300"
-                                    }`}
-                                />
-                            ))}
-                        </div>
-                        <span className="font-extrabold text-slate-900">{ratingData.ratingValue} / 5</span>
-                        <span className="text-amber-400">•</span>
-                        <span className="text-amber-900 text-[11px] font-medium">Note de la rédaction</span>
-                    </div>
+                <div className="flex items-center gap-2 mb-4">
+                    <TrendingUp className="text-blue-600 h-5 w-5" />
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                        Analyse et retour sur {referral.name}
+                    </h2>
                 </div>
 
                 <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs mb-6">
@@ -536,51 +446,43 @@ export default async function ReferralPage({
                     )}
                 </div>
 
-                {/* 4 Avantages Clés */}
-                <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-                    <span>✨</span>
-                    <span>Les points forts du parrainage {referral.name}</span>
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-start gap-3 shadow-2xs">
-                        <span className="text-xl shrink-0">💰</span>
-                        <div>
-                            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Prime immédiate</h4>
-                            <p className="text-xs text-slate-500">Recevez {referral.advantage} dès votre compte validé.</p>
-                        </div>
+                {/* Points forts et limites spécifiques à l'offre */}
+                {referral.review && ((referral.review.pros && referral.review.pros.length > 0) || (referral.review.cons && referral.review.cons.length > 0)) && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        {referral.review.pros && referral.review.pros.length > 0 && (
+                            <div className="bg-emerald-50/50 border border-emerald-200/80 rounded-2xl p-4 sm:p-5">
+                                <h3 className="text-sm font-bold text-emerald-950 mb-3 flex items-center gap-1.5">
+                                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                                    <span>Points forts de {referral.name}</span>
+                                </h3>
+                                <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                                    {referral.review.pros.map((pro, idx) => (
+                                        <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                                            <span className="text-emerald-600 font-bold mt-0.5">+</span>
+                                            <span>{pro}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                        {referral.review.cons && referral.review.cons.length > 0 && (
+                            <div className="bg-amber-50/50 border border-amber-200/80 rounded-2xl p-4 sm:p-5">
+                                <h3 className="text-sm font-bold text-amber-950 mb-3 flex items-center gap-1.5">
+                                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
+                                    <span>Points d&apos;attention et limites</span>
+                                </h3>
+                                <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                                    {referral.review.cons.map((con, idx) => (
+                                        <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                                            <span className="text-amber-600 font-bold mt-0.5">−</span>
+                                            <span>{con}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
                     </div>
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-start gap-3 shadow-2xs">
-                        <span className="text-xl shrink-0">✅</span>
-                        <div>
-                            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Offre vérifiée</h4>
-                            <p className="text-xs text-slate-500">Testée et garantie valide en {currentYear}.</p>
-                        </div>
-                    </div>
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-start gap-3 shadow-2xs">
-                        <span className="text-xl shrink-0">⚡</span>
-                        <div>
-                            <h4 className="font-bold text-xs sm:text-sm text-slate-900">Activation rapide</h4>
-                            <p className="text-xs text-slate-500">Inscription fluide en moins de 5 minutes.</p>
-                        </div>
-                    </div>
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 flex items-start gap-3 shadow-2xs">
-                        <span className="text-xl shrink-0">🛡️</span>
-                        <div>
-                            <h4 className="font-bold text-xs sm:text-sm text-slate-900">100% sans engagement</h4>
-                            <p className="text-xs text-slate-500">Profitez du bonus pour tester le service en toute liberté.</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* FAQ de réassurance */}
-                <div className="bg-slate-50 border border-slate-200/90 rounded-xl p-4 sm:p-5 text-xs text-slate-600 leading-relaxed">
-                    <p className="font-bold text-slate-800 mb-1">
-                        🔒 Pourquoi notre parrainage {referral.name} est garanti 100% valide ?
-                    </p>
-                    <p>
-                        Tous nos codes et liens de parrainage sont testés manuellement chaque semaine. Le lien et le code pour {referral.name} ont été contrôlés et sont parfaitement actifs en {currentYear}. En cas de question, consultez la foire aux questions ci-dessous.
-                    </p>
-                </div>
+                )}
             </section>
 
             {/* FAQs */}

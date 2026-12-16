@@ -15,10 +15,10 @@ const ibmPlexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://codes-de-parrainages.com"),
   title: {
-    default: "Codes de Parrainages 2026 🎁 Jusqu'à 200€ Offerts",
+    default: "Codes de Parrainages : Banques, Crypto & Bons Plans",
     template: "%s"
   },
-  description: "Les meilleurs codes de parrainage vérifiés en 2026 : Fortuneo, Revolut, BoursoBank, N26, Coinhouse... Profitez de vos primes de bienvenue en 5 min !",
+  description: "Comparez les codes de parrainage et primes de bienvenue : Fortuneo, Revolut, BoursoBank, Sumeria, N26, crypto et cashback. Conditions détaillées.",
   alternates: {
     canonical: "/",
   },
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: "https://codes-de-parrainages.com",
     siteName: "Codes de Parrainages",
-    title: "Codes de Parrainages 🎁 Jusqu’à 200€ Offerts — Vérifiés 2026",
-    description: "Comparez les meilleurs codes de parrainage 2026 : banques en ligne, crypto, cashback. Jusqu’à 200€ de bonus offerts — offres testées et vérifiées chaque semaine.",
+    title: "Codes de Parrainages — Banques en ligne, Crypto & Cashback",
+    description: "Comparez les codes de parrainage et primes de bienvenue : banques en ligne, crypto, cashback et conditions d'éligibilité.",
     images: [
       {
         url: "/og-default.jpg",
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Codes de Parrainages 2026 : Meilleurs Bons Plans ✓",
-    description: "🎁 Les meilleurs codes de parrainage vérifiés en 2026. Profitez de bonus à l'inscription !",
+    title: "Codes de Parrainages : Banques, Crypto & Bons Plans",
+    description: "Comparez les codes de parrainage et primes de bienvenue : banques en ligne, crypto et cashback.",
     images: ["/og-default.jpg"],
   },
   verification: {

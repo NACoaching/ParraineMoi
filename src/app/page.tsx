@@ -1,6 +1,6 @@
 import { ReferralGrid } from "@/components/ReferralGrid";
 import { referrals, guides } from "@/lib/data";
-import { replaceDatePlaceholders } from "@/lib/utils";
+import { formatVerifiedDate } from "@/lib/utils";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import Link from "next/link";
 import { ArrowRight, Search, Gift, Wallet, Sparkles, ShieldCheck, CheckCircle2 } from "lucide-react";
@@ -47,6 +47,11 @@ const itemListJsonLd = {
   }))
 };
 export default function Home() {
+  const latestVerifiedDate = referrals.reduce<string | undefined>((latest, ref) => {
+    if (!ref.lastVerified) return latest;
+    if (!latest || ref.lastVerified > latest) return ref.lastVerified;
+    return latest;
+  }, undefined);
 
   return (
     <main className="flex flex-col items-center min-h-screen pb-20">
@@ -71,16 +76,18 @@ export default function Home() {
 
         {/* Stats bar - Ultra sleek mini bar */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] font-medium text-slate-600 mb-4 bg-white/90 border border-slate-200/90 py-1.5 px-3.5 rounded-full shadow-2xs">
-          <span className="flex items-center gap-1.5 text-emerald-700 font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            {replaceDatePlaceholders("Vérifié {{MONTH}} {{YEAR}}")}
-          </span>
+          {latestVerifiedDate && (
+            <>
+              <span className="flex items-center gap-1.5 text-emerald-700 font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Mis à jour le {formatVerifiedDate(latestVerifiedDate)}
+              </span>
+              <span className="text-slate-300 hidden sm:inline">•</span>
+            </>
+          )}
+          <span className="flex items-center gap-1"><strong className="text-slate-900 font-bold">{referrals.length}</strong> offres référencées</span>
           <span className="text-slate-300 hidden sm:inline">•</span>
-          <span className="flex items-center gap-1">💰 <strong className="text-blue-600 font-bold">+1 500 €</strong> cumulables</span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span className="flex items-center gap-1">⚡ <strong className="text-slate-900 font-bold">{referrals.length}</strong> offres</span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span className="flex items-center gap-1">🛡️ <strong className="text-slate-700 font-bold">100%</strong> gratuit</span>
+          <span className="flex items-center gap-1"><strong className="text-slate-700 font-bold">100%</strong> gratuit</span>
         </div>
 
         {/* Grille d'offres directement accessible */}

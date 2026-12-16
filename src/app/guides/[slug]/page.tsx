@@ -320,41 +320,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                             {guide.excerpt}
                         </p>
                     </div>
-
-                    {/* BLOC PETITES ANNONCES EN HAUT DU GUIDE */}
-                    {guideReferrals.length > 0 && (
-                        <div className="text-left bg-gradient-to-b from-blue-50/70 via-slate-50/50 to-white dark:from-slate-900/60 dark:to-slate-900/40 border border-blue-200/80 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xs mb-6 sm:mb-8">
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 px-1">
-                                <div className="flex items-center gap-2">
-                                    <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                                    <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
-                                        {guideReferrals.length > 1
-                                            ? `Offres & codes promo cités dans ce guide (${guideReferrals.length})`
-                                            : `Offre & code promo cité dans ce guide`
-                                        }
-                                    </h2>
-                                </div>
-                                <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full">
-                                    ✓ Codes & Liens vérifiés 2026
-                                </span>
-                            </div>
-
-                            {/* Grille d'annonces centrée de taille strictement identique à la page principale */}
-                            <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3.5">
-                                {guideReferrals.map((ref, index) => (
-                                    <div
-                                        key={`top-${ref.slug}`}
-                                        className={`${guideReferrals.length === 1 ? 'w-full max-w-[270px]' : 'w-[calc(50%-5px)]'} sm:w-[260px] max-w-[270px] flex-shrink-0 flex flex-col`}
-                                    >
-                                        <ReferralCard
-                                            referral={ref}
-                                            index={index}
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
                 </header>
 
                 <div className="prose prose-slate dark:prose-invert max-w-none">

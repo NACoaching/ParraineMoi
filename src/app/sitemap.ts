@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Home page
     const homeSitemap: MetadataRoute.Sitemap = [
         {
-            url: baseUrl,
+            url: `${baseUrl}/`,
             lastModified: lastModified,
             changeFrequency: 'weekly',
             priority: 1.0,
