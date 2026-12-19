@@ -27,12 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Static pages
     const staticPagesSitemap: MetadataRoute.Sitemap = [
         {
-            url: `${baseUrl}/mentions-legales`,
-            lastModified: lastModified,
-            changeFrequency: 'yearly',
-            priority: 0.3,
-        },
-        {
             url: `${baseUrl}/politique-de-confidentialite`,
             lastModified: lastModified,
             changeFrequency: 'yearly',

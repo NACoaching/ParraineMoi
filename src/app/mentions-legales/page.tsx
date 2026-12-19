@@ -5,6 +5,10 @@ import { Home, ChevronRight, ShieldCheck, Scale, Handshake, AlertTriangle, FileT
 export const metadata: Metadata = {
     title: 'Mentions Légales & Affiliation — Codes de Parrainages',
     description: 'Mentions légales de codes-de-parrainages.com : éditeur, hébergeur, transparence sur les liens d’affiliation (Loi 2023-451) et conformité RGPD.',
+    robots: {
+        index: false,
+        follow: true,
+    },
     alternates: {
         canonical: "/mentions-legales",
     },
@@ -52,10 +56,15 @@ export default function MentionsLegalesPage() {
                     </div>
                     <div className="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2">
                         <p>
-                            Le site internet <strong>codes-de-parrainages.com</strong> est un service d&apos;information et de comparaison indépendant édité à titre personnel par son auteur.
+                            Le site internet <strong>codes-de-parrainages.com</strong> est un service d&apos;information et de comparaison indépendant édité par <strong>Nolwen Albanesi – Entrepreneur Individuel (EI)</strong>.
                         </p>
                         <p>
-                            <strong>Contact :</strong> Pour toute question, demande de partenariat, proposition d&apos;offre ou signalement d&apos;un code expiré, vous pouvez contacter l&apos;éditeur à l&apos;adresse : <a href="mailto:contact@codes-de-parrainages.com" className="text-blue-600 hover:underline font-bold">contact@codes-de-parrainages.com</a>.
+                            <strong>Directeur de publication :</strong> Nolwen Albanesi<br />
+                            <strong>SIRET :</strong> 991 351 032 00024 (SIREN : 991 351 032)<br />
+                            <strong>Domiciliation :</strong> 63500 Orbeil, France
+                        </p>
+                        <p>
+                            <strong>Contact :</strong> Pour toute question, demande de partenariat, proposition d&apos;offre ou signalement d&apos;un code expiré, vous pouvez contacter l&apos;éditeur à l&apos;adresse : <a href="mailto:contact@codes-de-parrainages.com" className="text-blue-600 hover:underline font-bold">contact@codes-de-parrainages.com</a> ou via notre <Link href="/contact" className="text-blue-600 hover:underline font-bold">page Contact</Link>.
                         </p>
                     </div>
                 </section>

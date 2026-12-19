@@ -84,6 +84,7 @@ export function Footer() {
                                 { name: "Tous les Guides", href: "/guides" },
                                 { name: "Plan du site", href: "/plan-du-site" },
                                 { name: "Méthodologie", href: "/a-propos" },
+                                { name: "Contact", href: "/contact" },
                                 { name: "Cadre Légal", href: "/mentions-legales" },
                                 { name: "Confidentialité", href: "/politique-de-confidentialite" }
                             ].map((link) => (
