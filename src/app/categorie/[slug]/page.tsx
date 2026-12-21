@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         return {};
     }
 
-    const currentYear = new Date().getFullYear();
+    const currentYear = "2026";
 
     const categoryTitles: Record<string, string> = {
         "Banque & Finance": `Codes Parrainage Banque en Ligne ${currentYear} : Primes Offertes`,
@@ -84,7 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const categoryDescs: Record<string, string> = {
         "Banque & Finance": `Comparez les meilleurs codes de parrainage banque en ligne ${currentYear} : Fortuneo, Revolut, N26, Sumeria, BoursoBank. Jusqu'à 200€ de prime !`,
         "Crypto": `Les meilleurs codes parrainage crypto ${currentYear} : Coinbase, Bitstack, SwissBorg, Coinhouse, Kraken. Bonus BTC et réductions de frais.`,
-        "Cashback": `Codes parrainage cashback vérifiés en ${currentYear} : iGraal, eBuyClub, Poulpeo, Joko. Touchez du cash réel immédiatement sur vos achats.`,
+        "Cashback": `Codes parrainage cashback ${currentYear} : iGraal, eBuyClub, Poulpeo, Joko. Comparez les primes de bienvenue sur vos achats.`,
         "Shopping & Mode": `Codes promo shopping, seconde main et enchères live en ${currentYear} : Vinted, Whatnot, AliExpress. Bons d'achat vérifiés.`,
         "Maison & Mobilité": `Codes parrainage livraison et mobilité urbaine en ${currentYear} : Uber Eats, Dott, Yoojo, Navimow. Réductions et trajets offerts.`,
         "Outils Numériques": `Codes promo et parrainages outils digitaux et freelance en ${currentYear} : Canva, Fiverr. Crédits offerts pour vos projets.`,
@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
 
     const rawTitle = categoryTitles[originalCategory] || `Parrainages ${originalCategory} ${currentYear} : Offres Offertes`;
-    const rawDesc = categoryDescs[originalCategory] || `Meilleures offres de parrainage et codes promo ${originalCategory} en ${currentYear}. Primes de bienvenue testées et vérifiées.`;
+    const rawDesc = categoryDescs[originalCategory] || `Meilleures offres de parrainage et codes promo ${originalCategory} (${currentYear}). Primes de bienvenue et conditions détaillées.`;
 
     const title = rawTitle.length <= 60 ? rawTitle : rawTitle.slice(0, 59).trim() + '…';
     const desc = rawDesc.length <= 150 ? rawDesc : rawDesc.slice(0, 149).trim() + '…';
@@ -141,7 +141,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
     const categoryReferrals = referrals.filter((r) => r.category === originalCategory);
     const categoryGuides = guides.filter((g) => g.category === originalCategory);
-    const currentYear = new Date().getFullYear();
 
     const itemListJsonLd = {
         "@context": "https://schema.org",
@@ -200,7 +199,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                     Codes Parrainage <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">{originalCategory}</span>
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
-                    Comparez les meilleures offres et primes vérifiées en {currentYear} pour la thématique {originalCategory}.
+                    Comparez les offres de parrainage et conditions d&apos;éligibilité pour la thématique {originalCategory}.
                 </p>
             </div>
 

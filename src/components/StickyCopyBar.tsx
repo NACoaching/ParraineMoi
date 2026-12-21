@@ -100,7 +100,7 @@ export function StickyCopyBar({ name, code, link, advantage, logoUrl }: StickyCo
                         <a 
                             href={link} 
                             target="_blank" 
-                            rel="noopener noreferrer sponsored" 
+                            rel="nofollow sponsored noopener noreferrer" 
                             data-referral-link="true"
                             onClick={() => {
                                 if (typeof window !== "undefined" && (window as any).trackReferral) {

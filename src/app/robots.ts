@@ -13,14 +13,15 @@ export default function robots(): MetadataRoute.Robots {
             {
                 // Explicitly welcome AI Search Bots (ChatGPT Search, Perplexity, Claude, Apple Intelligence)
                 userAgent: [
+                    'Googlebot',
+                    'Bingbot',
                     'GPTBot',
                     'OAI-SearchBot',
                     'ChatGPT-User',
                     'PerplexityBot',
                     'ClaudeBot',
                     'Applebot-Extended',
-                    'Google-Extended',
-                    'Bingbot'
+                    'Google-Extended'
                 ],
                 allow: ['/', '/llms.txt', '/llms-full.txt'],
                 disallow: ['/api/'],

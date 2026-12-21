@@ -37,8 +37,6 @@ export async function generateMetadata({
         return {};
     }
 
-    const currentYear = new Date().getFullYear();
-
     const truncateAtWord = (text: string, maxLen: number) => {
         if (text.length <= maxLen) return text;
         const cut = text.slice(0, maxLen);
@@ -56,8 +54,8 @@ export async function generateMetadata({
 
     const rawDesc = referral.seoDescription || (
         referral.code && !referral.code.startsWith('http')
-            ? `Utilisez le code promo et parrainage ${referral.name} ${referral.code} vérifié en ${currentYear}. Obtenez ${referral.advantage} à l'inscription. Tuto simple en 5 min !`
-            : `Profitez de l'offre de parrainage et code promo ${referral.name} vérifiés en ${currentYear}. Obtenez ${referral.advantage} lors de votre inscription rapide !`
+            ? `Utilisez le code de parrainage ${referral.name} (${referral.code}) pour obtenir ${referral.advantage} à l'inscription. Conditions et étapes détaillées.`
+            : `Découvrez l'offre de parrainage ${referral.name} pour obtenir ${referral.advantage} à l'inscription. Conditions d'éligibilité et étapes détaillées.`
     );
 
     const description = truncateAtWord(rawDesc, 160);
@@ -110,7 +108,7 @@ export default async function ReferralPage({
         notFound();
     }
 
-    const currentYear = new Date().getFullYear();
+    const currentYear = "2026";
 
     // Determine related offers based on the same category
     const relatedReferrals = referrals
@@ -135,40 +133,6 @@ export default async function ReferralPage({
                 "text": faq.answer
             }
         })) || []
-    };
-
-    const categoryToAppType: Record<string, string> = {
-        "Banque & Finance": "FinanceApplication",
-        "Crypto": "FinanceApplication",
-        "Shopping": "ShoppingApplication",
-        "Jeux & Gains": "GameApplication",
-        "Sport & Santé": "HealthApplication",
-    };
-
-    const appCategory = categoryToAppType[referral.category] || "BusinessApplication";
-
-    const structuredDataImage = referral.logoUrl
-        ? (referral.logoUrl.startsWith('http') ? referral.logoUrl : `https://codes-de-parrainages.com${referral.logoUrl}`)
-        : "https://codes-de-parrainages.com/og-default.jpg";
-
-    const reviewJsonLd = referral.category === "Banque & Finance" || referral.category === "Crypto" ? {
-        "@context": "https://schema.org",
-        "@type": "FinancialService",
-        "name": referral.name,
-        "description": referral.description,
-        "image": structuredDataImage,
-        "url": `https://codes-de-parrainages.com/parrainage-${referral.slug}`,
-        "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "FR"
-        }
-    } : {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": referral.name,
-        "description": referral.description,
-        "image": structuredDataImage,
-        "url": `https://codes-de-parrainages.com/parrainage-${referral.slug}`
     };
 
     const breadcrumbJsonLd = {
@@ -206,10 +170,6 @@ export default async function ReferralPage({
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
                 />
             )}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
-            />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -354,7 +314,7 @@ export default async function ReferralPage({
                                     <a
                                         href={referral.link}
                                         target="_blank"
-                                        rel="noopener noreferrer sponsored"
+                                        rel="nofollow sponsored noopener noreferrer"
                                         className="inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all"
                                     >
                                         <span>{referral.isPartner ? `Profiter de l'offre partenaire ${referral.name}` : `Ouvrir ${referral.name} & Encaisser`}</span>

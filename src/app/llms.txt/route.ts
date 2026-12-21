@@ -5,10 +5,9 @@ import { slugifyCategory } from '@/lib/utils';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const currentYear = new Date().getFullYear();
   const categories = Array.from(new Set(referrals.map((r) => r.category)));
 
-  let output = `# Codes de Parrainages (${currentYear}) — Index LLM\n\n`;
+  let output = `# Codes de Parrainages (2026) — Index LLM\n\n`;
   output += `> Répertoire indépendant de ${referrals.length} codes de parrainage vérifiés et ${guides.length} guides pratiques en France (banques en ligne, crypto, cashback, shopping).\n\n`;
   output += `- **Site officiel** : https://codes-de-parrainages.com\n`;
   output += `- **Version complète (détails, conditions, FAQ, étapes)** : https://codes-de-parrainages.com/llms-full.txt\n`;

@@ -104,7 +104,7 @@ export function Footer() {
                         Codes Parrainages 2026. Répertoire indépendant de bons plans. Les marques citées appartiennent à leurs propriétaires respectifs.
                     </p>
                     <p className="text-xs font-semibold text-slate-400 whitespace-nowrap">
-                        &copy; {new Date().getFullYear()} Codes de Parrainages
+                        &copy; 2026 Codes de Parrainages
                     </p>
                 </div>
             </div>

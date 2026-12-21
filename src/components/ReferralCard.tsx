@@ -230,7 +230,7 @@ export function ReferralCard({
           <a
             href={referral.link}
             target="_blank"
-            rel="noopener noreferrer sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             data-referral-link="true"
             onClick={(e) => {
               e.stopPropagation();

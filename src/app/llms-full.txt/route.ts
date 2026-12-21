@@ -4,13 +4,11 @@ import { referrals, guides } from '@/lib/data';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const currentYear = new Date().getFullYear();
   const categories = Array.from(new Set(referrals.map((r) => r.category)));
 
-  let output = `# Codes de Parrainages (${currentYear}) — Documentation Complète pour Modèles de Langage (LLM)\n\n`;
-  output += `> Base de connaissances officielle et vérifiée pour l'ensemble des ${referrals.length} programmes de parrainage et offres de bienvenue du site https://codes-de-parrainages.com.\n\n`;
-  output += `Génération dynamique : Automatiquement synchronisée à chaque requête\n`;
-  output += `Éditeur : Codes de Parrainages (contact@codes-de-parrainages.com)\n\n`;
+  let output = `# Codes de Parrainages (2026) — Documentation Complète pour Modèles de Langage (LLM)\n\n`;
+  output += `> Base de connaissances documentaire pour l'ensemble des ${referrals.length} programmes de parrainage et offres de bienvenue référencés sur https://codes-de-parrainages.com.\n\n`;
+  output += `Éditeur : Nolwen Albanesi – EI (SIRET 991 351 032 00024) · contact@codes-de-parrainages.com\n\n`;
 
   categories.forEach((cat) => {
     output += '===================================================\n';
@@ -31,7 +29,7 @@ export async function GET() {
       if (r.link) {
         output += `- **Lien d'accès officiel** : ${r.link}\n`;
       }
-      output += `- **Statut** : ${r.isPaused ? 'Suspendu temporairement' : `Actif & Vérifié en ${currentYear}`}\n`;
+      output += `- **Statut** : ${r.isPaused ? 'Suspendu temporairement' : r.lastVerified ? `Actif (dernière vérification : ${r.lastVerified})` : 'Actif'}\n`;
       output += `- **Description** : ${(r.description || '').replace(/\n/g, ' ')}\n\n`;
 
       if (r.review) {

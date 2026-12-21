@@ -23,7 +23,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         };
     }
 
-    const currentYear = new Date().getFullYear();
     const truncateAtWord = (text: string, maxLen: number) => {
         if (text.length <= maxLen) return text;
         const cut = text.slice(0, maxLen);
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:\-—|]+$/, '');
     };
     // @ts-ignore
-    const rawTitle = guide.seoTitle || `${guide.title} — Guide ${currentYear}`;
+    const rawTitle = guide.seoTitle || `${guide.title} — Guide`;
     const title = truncateAtWord(rawTitle, 65);
 
     // @ts-ignore

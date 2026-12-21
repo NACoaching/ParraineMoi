@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "rm -rf out && next build --webpack",
-    "postbuild": "node scripts/ping-indexnow.mjs",
+    "indexnow": "node scripts/ping-indexnow.mjs",
     "start": "next start",
     "lint": "eslint"
   },
