@@ -308,6 +308,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                             <Clock size={16} className="text-primary" />
                             {guide.readingTime}
                         </span>
+                        <Link href="/a-propos" className="hover:text-primary transition-colors">
+                            Par Nolwen Albanesi (EI)
+                        </Link>
                     </div>
 
                     <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 sm:mb-8 leading-tight">

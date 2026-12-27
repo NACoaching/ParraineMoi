@@ -110,7 +110,7 @@ export function QuickConditions({ referral }: QuickConditionsProps) {
       <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
         <span className="text-base sm:text-lg">📋</span>
         <h3 className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">
-          L&apos;essentiel en 30 secondes (Conditions sans jargon)
+          Conditions de l&apos;offre en bref
         </h3>
       </div>
 
