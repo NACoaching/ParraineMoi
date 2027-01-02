@@ -5,6 +5,10 @@ import { Home, ChevronRight, Lock, Activity, ShieldCheck, Database, Cookie, Exte
 export const metadata: Metadata = {
     title: 'Politique de Confidentialité — Codes de Parrainages',
     description: 'Politique de confidentialité et protection des données personnelles : mesure d audience, outil de tracking des clics de parrainage et conformité RGPD.',
+    robots: {
+        index: false,
+        follow: true,
+    },
     alternates: {
         canonical: "/politique-de-confidentialite",
     },
@@ -46,7 +50,7 @@ export default function PolitiqueConfidentialitePage() {
                         1. Responsable du traitement
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Le site <strong>codes-de-parrainages.com</strong> est édité à titre personnel. Le responsable du traitement des données est l&apos;éditeur du site, joignable à l&apos;adresse : <a href="mailto:contact@codes-de-parrainages.com" className="text-blue-600 hover:underline font-bold">contact@codes-de-parrainages.com</a>.
+                        Le site <strong>codes-de-parrainages.com</strong> est édité par <strong>Nolwen Albanesi – Entrepreneur Individuel (EI)</strong> (SIRET 991 351 032 00024). Le responsable du traitement des données est joignable à l&apos;adresse : <a href="mailto:contact@codes-de-parrainages.com" className="text-blue-600 hover:underline font-bold">contact@codes-de-parrainages.com</a>.
                     </p>
                 </section>
 

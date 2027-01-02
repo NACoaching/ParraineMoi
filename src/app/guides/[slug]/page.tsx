@@ -100,7 +100,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 } else if (part.startsWith('[')) {
                     const match = part.match(/\[(.*?)\]\((.*?)\)/);
                     if (match) {
-                        return <a key={i} href={match[2]} className="text-primary hover:underline font-medium" target={match[2].startsWith('http') ? '_blank' : '_self'} rel={match[2].startsWith('http') ? 'noopener noreferrer' : ''}>{match[1]}</a>;
+                        const isExternal = match[2].startsWith('http');
+                        const isOfficial = isExternal && /(impots\.gouv|service-public|economie\.gouv|acpr|amf-france|anj\.fr|cnil\.fr|cloudflare)/i.test(match[2]);
+                        const relAttr = isExternal ? (isOfficial ? 'noopener noreferrer' : 'nofollow sponsored noopener noreferrer') : undefined;
+                        return <a key={i} href={match[2]} className="text-primary hover:underline font-medium" target={isExternal ? '_blank' : undefined} rel={relAttr}>{match[1]}</a>;
                     }
                 } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
                     return (

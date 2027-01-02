@@ -6,7 +6,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Plan du Site | Codes de Parrainages',
-    description: 'Retrouvez l\'intégralité de nos offres de parrainage, guides et catégories sur une seule page.',
+    description: 'Accédez à toutes nos offres de parrainage, catégories (banques, crypto, cashback, énergie) et guides pratiques vérifiés sur une seule page claire.',
     alternates: {
         canonical: '/plan-du-site',
     },

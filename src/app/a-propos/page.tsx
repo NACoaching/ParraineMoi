@@ -4,7 +4,7 @@ import { ShieldCheck, Search, Award, Home, ChevronRight, CheckCircle2 } from 'lu
 
 export const metadata: Metadata = {
     title: 'À Propos & Méthodologie — Codes de Parrainages',
-    description: 'Découvrez qui édite codes-de-parrainages.com (Nolwen Albanesi, EI), notre méthode de vérification des offres de bienvenue, notre transparence éditoriale et nos limites YMYL.',
+    description: 'Qui édite codes-de-parrainages.com (Nolwen Albanesi, EI) : méthode de vérification des offres de bienvenue, transparence éditoriale et limites YMYL.',
     alternates: {
         canonical: "/a-propos",
     },

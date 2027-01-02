@@ -24,14 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
     ];
 
-    // Static pages
+    // Static pages (mentions-legales & politique-de-confidentialite are noindex,follow -> excluded from sitemap)
     const staticPagesSitemap: MetadataRoute.Sitemap = [
-        {
-            url: `${baseUrl}/politique-de-confidentialite`,
-            lastModified: lastModified,
-            changeFrequency: 'yearly',
-            priority: 0.3,
-        },
         {
             url: `${baseUrl}/guides`,
             lastModified: lastModified,
